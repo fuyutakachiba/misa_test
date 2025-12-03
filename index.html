@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>麻雀点数計算機</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>麻雀点数計算機</h1>
+        
+        <div class="main-content">
+            <!-- 左側: 牌選択エリア -->
+            <div class="tile-selection-area">
+                <div class="header-with-button">
+                    <h2>手牌を選択</h2>
+                    <button id="clear-tiles" class="btn-clear">手牌をクリア</button>
+                </div>
+                <div class="selected-tiles">
+                    <div class="tile-slot" data-position="0"></div>
+                    <div class="tile-slot" data-position="1"></div>
+                    <div class="tile-slot" data-position="2"></div>
+                    <div class="tile-slot" data-position="3"></div>
+                    <div class="tile-slot" data-position="4"></div>
+                    <div class="tile-slot" data-position="5"></div>
+                    <div class="tile-slot" data-position="6"></div>
+                    <div class="tile-slot" data-position="7"></div>
+                    <div class="tile-slot" data-position="8"></div>
+                    <div class="tile-slot" data-position="9"></div>
+                    <div class="tile-slot" data-position="10"></div>
+                    <div class="tile-slot" data-position="11"></div>
+                    <div class="tile-slot" data-position="12"></div>
+                    <div class="tile-slot" data-position="13"></div>
+                </div>
+                
+                <div class="tile-palette">
+                    <h3>牌を選ぶ</h3>
+                    <div class="tile-category">
+                        <h4>萬子</h4>
+                        <div class="tiles">
+                            <div class="tile" data-tile="m1">🀇</div>
+                            <div class="tile" data-tile="m2">🀈</div>
+                            <div class="tile" data-tile="m3">🀉</div>
+                            <div class="tile" data-tile="m4">🀊</div>
+                            <div class="tile" data-tile="m5">🀋</div>
+                            <div class="tile" data-tile="m6">🀌</div>
+                            <div class="tile" data-tile="m7">🀍</div>
+                            <div class="tile" data-tile="m8">🀎</div>
+                            <div class="tile" data-tile="m9">🀏</div>
+                        </div>
+                    </div>
+                    <div class="tile-category">
+                        <h4>筒子</h4>
+                        <div class="tiles">
+                            <div class="tile" data-tile="p1">🀐</div>
+                            <div class="tile" data-tile="p2">🀑</div>
+                            <div class="tile" data-tile="p3">🀒</div>
+                            <div class="tile" data-tile="p4">🀓</div>
+                            <div class="tile" data-tile="p5">🀔</div>
+                            <div class="tile" data-tile="p6">🀕</div>
+                            <div class="tile" data-tile="p7">🀖</div>
+                            <div class="tile" data-tile="p8">🀗</div>
+                            <div class="tile" data-tile="p9">🀘</div>
+                        </div>
+                    </div>
+                    <div class="tile-category">
+                        <h4>索子</h4>
+                        <div class="tiles">
+                            <div class="tile" data-tile="s1">🀙</div>
+                            <div class="tile" data-tile="s2">🀚</div>
+                            <div class="tile" data-tile="s3">🀛</div>
+                            <div class="tile" data-tile="s4">🀜</div>
+                            <div class="tile" data-tile="s5">🀝</div>
+                            <div class="tile" data-tile="s6">🀞</div>
+                            <div class="tile" data-tile="s7">🀟</div>
+                            <div class="tile" data-tile="s8">🀠</div>
+                            <div class="tile" data-tile="s9">🀡</div>
+                        </div>
+                    </div>
+                    <div class="tile-category">
+                        <h4>字牌</h4>
+                        <div class="tiles">
+                            <div class="tile" data-tile="z1">🀀</div>
+                            <div class="tile" data-tile="z2">🀁</div>
+                            <div class="tile" data-tile="z3">🀂</div>
+                            <div class="tile" data-tile="z4">🀃</div>
+                            <div class="tile" data-tile="z5">🀄</div>
+                            <div class="tile" data-tile="z6">🀅</div>
+                            <div class="tile" data-tile="z7">🀆</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 右側: オプションと結果表示 -->
+            <div class="result-area">
+                <div class="options-panel">
+                    <h2>オプション設定</h2>
+                    
+                    <div class="option-group">
+                        <label>
+                            <input type="radio" name="player-type" value="parent" id="player-parent">
+                            親
+                        </label>
+                        <label>
+                            <input type="radio" name="player-type" value="child" id="player-child" checked>
+                            子
+                        </label>
+                    </div>
+                    
+                    <div class="option-group">
+                        <label>
+                            <input type="radio" name="agari-type" value="tsumo" id="agari-tsumo" checked>
+                            自摸あがり
+                        </label>
+                        <label>
+                            <input type="radio" name="agari-type" value="ron" id="agari-ron">
+                            ロンあがり
+                        </label>
+                    </div>
+                    
+                    <div class="option-group">
+                        <label>
+                            <input type="radio" name="menzen-type" value="menzen" id="menzen-type" checked>
+                            面前
+                        </label>
+                        <label>
+                            <input type="radio" name="menzen-type" value="naki" id="naki-type">
+                            鳴き
+                        </label>
+                    </div>
+                    
+                    <div class="option-group">
+                        <label>
+                            場風:
+                            <select id="round-wind">
+                                <option value="east">東</option>
+                                <option value="south">南</option>
+                                <option value="west">西</option>
+                                <option value="north">北</option>
+                            </select>
+                        </label>
+                    </div>
+                    
+                    <div class="option-group">
+                        <label>
+                            自風:
+                            <select id="seat-wind">
+                                <option value="east">東</option>
+                                <option value="south">南</option>
+                                <option value="west">西</option>
+                                <option value="north">北</option>
+                            </select>
+                        </label>
+                    </div>
+                    
+                    <div class="option-group">
+                        <label>
+                            積棒:
+                            <select id="honba">
+                                <option value="0">0本</option>
+                                <option value="1">1本</option>
+                                <option value="2">2本</option>
+                                <option value="3">3本</option>
+                                <option value="4">4本</option>
+                                <option value="5">5本</option>
+                            </select>
+                        </label>
+                    </div>
+                    
+                    <div class="option-group">
+                        <label>
+                            <input type="checkbox" id="riichi">
+                            リーチ
+                        </label>
+                    </div>
+                    
+                    <div class="option-group">
+                        <label>
+                            <input type="checkbox" id="ippatsu">
+                            一発
+                        </label>
+                    </div>
+                    
+                    <div class="option-group">
+                        <label>
+                            <input type="checkbox" id="rinshan">
+                            嶺上開花
+                        </label>
+                    </div>
+                    
+                    <div class="option-group">
+                        <label>
+                            <input type="checkbox" id="haitei">
+                            海底 / 河底
+                        </label>
+                    </div>
+                    
+                    <div class="option-group">
+                        <label>
+                            ドラ:
+                            <select id="dora-count">
+                                <option value="0">0枚</option>
+                                <option value="1">1枚</option>
+                                <option value="2">2枚</option>
+                                <option value="3">3枚</option>
+                                <option value="4">4枚</option>
+                                <option value="5">5枚</option>
+                            </select>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="result-panel">
+                    <h2>計算結果</h2>
+                    <div id="error-message" class="error-message"></div>
+                    <div class="result-item">
+                        <span class="label">符:</span>
+                        <span id="fu-value" class="value">-</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="label">翻:</span>
+                        <span id="han-value" class="value">-</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="label">基本点:</span>
+                        <span id="base-point" class="value">-</span>
+                    </div>
+                    <div class="result-item highlight">
+                        <span class="label">点数:</span>
+                        <span id="total-point" class="value">-</span>
+                    </div>
+                    <div id="yaku-list" class="yaku-list"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
+
